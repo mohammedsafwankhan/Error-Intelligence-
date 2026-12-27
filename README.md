@@ -1,31 +1,51 @@
 # Tracewise — Error Intelligence
 
-Tracewise is a privacy-first, browser-based error intelligence tool. Paste or drop a stack trace to receive a clear diagnosis, detected runtime, likely source location, evidence, and a copyable suggested fix.
+Tracewise is a privacy-first, browser-based error intelligence tool that turns raw stack traces into clear, actionable next steps. Paste an error or drop a log file to identify the likely cause, source location, and a focused fix—without sending code anywhere.
 
-## Highlights
+## Why Tracewise?
 
-- Analyzes common JavaScript/Node, React, and Python error patterns
-- Supports pasting traces or dropping `.txt` and `.log` files
-- Identifies the likely application source frame and runtime
-- Provides focused diagnostics and copyable fix snippets
-- Stores the three most recent diagnoses locally in the browser
-- Exports an analysis as a Markdown report
-- Runs entirely in the browser: no backend, account, API key, or network request
+Debugging often starts with a noisy trace, a vague error message, and a blank search tab. Tracewise creates a faster first debugging loop: it classifies the failure, surfaces the useful application frame, explains the issue in plain language, and provides a safe next move.
 
-## Run it
+## Features
 
-No installation is required. Open [`outputs/index.html`](outputs/index.html) directly in a browser, or serve this folder locally:
+- **Rule-based diagnosis** for common JavaScript/Node, React, and Python failures
+- **Runtime and source detection** from familiar stack-trace formats
+- **Paste or drop** `.txt` and `.log` files directly into the workspace
+- **Focused fix snippets** that can be copied into an editor or ticket
+- **Local analysis history** for the three most recent diagnoses
+- **Markdown report export** for sharing a debugging summary with a teammate
+- **Zero backend and zero API keys** — all processing stays in the browser
+
+## Supported patterns
+
+| Runtime | Example signals | What Tracewise helps identify |
+| --- | --- | --- |
+| JavaScript / Node | `TypeError`, `Cannot find module`, `SyntaxError` | Missing values, unresolved imports, parser failures |
+| React | `Too many re-renders`, component stack frames | Render loops and state-update mistakes |
+| Python | `Traceback`, `NoneType` | Empty lookup results and invalid dictionary access |
+
+## How it works
+
+1. Paste a stack trace or drop a log file.
+2. Tracewise detects the likely runtime and scans for known error patterns.
+3. The app surfaces the most relevant source frame and explains the failure in plain language.
+4. Copy the suggested fix or export a Markdown report for a bug ticket, pull request, or teammate.
+
+## Run locally
+
+No installation is required. Open [`index.html`](index.html) in any modern browser.
+
+For the most reliable local experience, serve the repository folder:
 
 ```powershell
-cd outputs
 python -m http.server 8080
 ```
 
-Visit `http://localhost:8080`.
+Then visit [http://localhost:8080](http://localhost:8080).
 
-## Test it
+## Quick demo trace
 
-Paste this sample trace and choose **Analyze trace**:
+Paste this example, then select **Analyze trace**:
 
 ```text
 TypeError: Cannot read properties of undefined (reading 'map')
@@ -34,19 +54,22 @@ TypeError: Cannot read properties of undefined (reading 'map')
     at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:15486:18)
 ```
 
-Tracewise should explain that `.map()` is being called before the data exists and suggest initializing or guarding the array.
-
-## Project structure
-
-```text
-outputs/
-  index.html      # Self-contained application: HTML, CSS, and JavaScript
-README.md         # Project overview and usage
-```
+Tracewise will explain that `.map()` is being called before the list data exists and will recommend initializing or guarding the array.
 
 ## Privacy
 
-Trace data is processed in the page itself. Recent history is kept only in the browser's `localStorage`; it is never transmitted by Tracewise.
+Tracewise does not send traces to a server. Analysis happens inside the page, and recent history is stored only in the current browser’s `localStorage`. Users can clear that history at any time.
+
+## Tech notes
+
+The project is a self-contained HTML application with CSS and vanilla JavaScript. It is intentionally dependency-free, making it ideal for a hackathon demo, a static host, or an internal developer-support prototype.
+
+## Future directions
+
+- Expand rule packs for Java, Go, and database errors
+- Add user-defined diagnostic rules
+- Support saved, shareable error reports
+- Add optional AI-powered explanation as a separate, opt-in step
 
 ## Built for
 
